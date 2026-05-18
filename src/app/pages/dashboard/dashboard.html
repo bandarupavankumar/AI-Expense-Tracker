@@ -1,0 +1,140 @@
+<div id="report-content">
+
+  <button
+    (click)="exportPDF()"
+    class="bg-green-600 text-white px-5 py-3 rounded-xl mb-6"
+  >
+    Export PDF Report
+  </button>
+
+  <button
+    (click)="toggleDarkMode()"
+    class="bg-black text-white px-5 py-3 rounded-xl mb-6 ml-3"
+  >
+    Toggle Dark Mode
+  </button>
+
+  <div
+    class="min-h-screen p-6 transition-all duration-300"
+    [class.bg-gray-100]="!isDarkMode"
+    [class.bg-gray-900]="isDarkMode"
+  >
+
+    <h1
+      class="text-3xl font-bold mb-6"
+      [class.text-white]="isDarkMode"
+    >
+      AI Expense Tracker
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+      <!-- Total Expenses -->
+
+      <div
+        class="p-5 rounded-2xl shadow"
+        [class.bg-white]="!isDarkMode"
+        [class.bg-gray-800]="isDarkMode"
+      >
+
+        <h2
+          [class.text-gray-500]="!isDarkMode"
+          [class.text-gray-300]="isDarkMode"
+        >
+          Total Expenses
+        </h2>
+
+        <p
+          class="text-2xl font-bold mt-2"
+          [class.text-white]="isDarkMode"
+        >
+          ₹{{ expenseService.totalExpenses() }}
+        </p>
+
+      </div>
+
+      <!-- Monthly Budget -->
+
+      <div
+        class="p-5 rounded-2xl shadow"
+        [class.bg-white]="!isDarkMode"
+        [class.bg-gray-800]="isDarkMode"
+      >
+
+        <h2
+          [class.text-gray-500]="!isDarkMode"
+          [class.text-gray-300]="isDarkMode"
+        >
+          Monthly Budget
+        </h2>
+
+        <p
+          class="text-2xl font-bold mt-2"
+          [class.text-white]="isDarkMode"
+        >
+          ₹{{ expenseService.monthlyBudget() }}
+        </p>
+
+      </div>
+
+      <!-- Remaining Balance -->
+
+      <div
+        class="p-5 rounded-2xl shadow"
+        [class.bg-white]="!isDarkMode"
+        [class.bg-gray-800]="isDarkMode"
+      >
+
+        <h2
+          [class.text-gray-500]="!isDarkMode"
+          [class.text-gray-300]="isDarkMode"
+        >
+          Remaining
+        </h2>
+
+        <p
+          class="text-2xl font-bold mt-2"
+          [class.text-white]="isDarkMode"
+        >
+          ₹{{ expenseService.remainingBalance() }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Budget Warning -->
+
+    @if (expenseService.budgetUsedPercentage() >= 80) {
+
+      <div
+        class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mt-6"
+      >
+
+        <p class="font-bold">
+          Budget Warning ⚠
+        </p>
+
+        <p>
+          You have used
+          {{ expenseService.budgetUsedPercentage() }}%
+          of your monthly budget.
+        </p>
+
+      </div>
+
+    }
+
+    <!-- Components -->
+
+    <app-add-expense></app-add-expense>
+
+    <app-expense-list></app-expense-list>
+
+    <app-analytics></app-analytics>
+
+    <app-ocr-scanner></app-ocr-scanner>
+
+  </div>
+
+</div>

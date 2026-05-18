@@ -1,0 +1,35 @@
+<div class="bg-white p-5 rounded-2xl shadow mt-6">
+
+  <h2 class="text-xl font-bold mb-4">
+    OCR Bill Scanner
+  </h2>
+
+  <input
+    type="file"
+    accept="image/*"
+    (change)="scanReceipt($event)"
+    class="mb-4"
+  />
+
+  @if (loading) {
+    <p class="text-blue-500">
+      Scanning receipt...
+    </p>
+  }
+
+  @if (extractedText) {
+
+    <div class="bg-gray-100 p-4 rounded-lg mt-4">
+
+      <h3 class="font-bold mb-2">
+        Extracted Text
+      </h3>
+
+      <pre class="whitespace-pre-wrap text-sm">
+{{ extractedText }}
+      </pre>
+
+    </div>
+  }
+
+</div>

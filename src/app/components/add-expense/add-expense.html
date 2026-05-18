@@ -1,0 +1,55 @@
+<div class="bg-white p-5 rounded-2xl shadow mt-6">
+  <h2 class="text-xl font-bold mb-4">
+    Add Expense
+  </h2>
+
+  <form class="space-y-4" (ngSubmit)="addExpense()">
+
+    <input
+      type="text"
+      placeholder="Expense Title"
+      class="w-full border p-3 rounded-lg"
+      [(ngModel)]="title"
+      name="title"
+    />
+
+    <input
+      type="number"
+      placeholder="Amount"
+      class="w-full border p-3 rounded-lg"
+      [(ngModel)]="amount"
+      name="amount"
+    />
+
+    <select
+      class="w-full border p-3 rounded-lg"
+      [(ngModel)]="category"
+      name="category"
+    >
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+    </select>
+
+    <button
+      type="submit"
+      class="bg-black text-white px-5 py-3 rounded-lg w-full"
+    >
+      Add Expense
+    </button>
+    <button
+  type="button"
+  (click)="autoCategorize()"
+  class="bg-blue-500 text-white px-4 py-2 rounded-lg"
+>
+  AI Categorize
+</button>
+@if (loading) {
+  <p class="text-blue-500 text-sm">
+    AI analyzing...
+  </p>
+}
+
+  </form>
+</div>
