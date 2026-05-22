@@ -11,25 +11,47 @@
     class="mb-4"
   />
 
-  @if (loading) {
-    <p class="text-blue-500">
-      Scanning receipt...
-    </p>
-  }
+  <p *ngIf="loading" class="text-blue-500">
+    Scanning receipt...
+  </p>
 
-  @if (extractedText) {
+  <div *ngIf="extractedText" class="bg-gray-100 p-4 rounded-lg mt-4">
 
-    <div class="bg-gray-100 p-4 rounded-lg mt-4">
+    <h3 class="font-bold mb-2">
+      Extracted Text
+    </h3>
 
-      <h3 class="font-bold mb-2">
-        Extracted Text
-      </h3>
-
-      <pre class="whitespace-pre-wrap text-sm">
+    <pre class="whitespace-pre-wrap text-sm">
 {{ extractedText }}
-      </pre>
+    </pre>
 
-    </div>
-  }
+  </div>
+
+  <div *ngIf="parsedDraft" class="bg-white p-4 rounded-lg mt-4 border border-gray-200">
+    <h3 class="font-bold mb-2">Parsed Expense Draft</h3>
+
+    <p *ngIf="parsedDraft.title">
+      <strong>Title:</strong> {{ parsedDraft.title }}
+    </p>
+    <p *ngIf="parsedDraft.amount">
+      <strong>Amount:</strong> ₹{{ parsedDraft.amount }}
+    </p>
+    <p *ngIf="parsedDraft.category">
+      <strong>Category:</strong> {{ parsedDraft.category }}
+    </p>
+
+    <button
+      type="button"
+      (click)="applyDraft()"
+      class="mt-4 rounded-xl bg-blue-600 px-4 py-2 text-white"
+      [disabled]="loading"
+    >
+      Apply draft to expense form
+    </button>
+
+    <p class="text-sm text-gray-500 mt-2">
+      Click the button to copy this parsed receipt draft into the Add Expense form.
+    </p>
+  </div>
 
 </div>

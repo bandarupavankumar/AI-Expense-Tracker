@@ -11,6 +11,7 @@
       class="w-full border p-3 rounded-lg"
       [(ngModel)]="title"
       name="title"
+      (blur)="autoCategorize()"
     />
 
     <input
@@ -39,17 +40,25 @@
       Add Expense
     </button>
     <button
-  type="button"
-  (click)="autoCategorize()"
-  class="bg-blue-500 text-white px-4 py-2 rounded-lg"
->
-  AI Categorize
-</button>
-@if (loading) {
-  <p class="text-blue-500 text-sm">
-    AI analyzing...
-  </p>
-}
+      type="button"
+      (click)="autoCategorize()"
+      class="bg-blue-500 text-white px-4 py-2 rounded-lg"
+      [disabled]="loading || !title.trim()"
+    >
+      AI Categorize
+    </button>
+
+    <p *ngIf="loading" class="text-blue-500 text-sm">
+      AI analyzing...
+    </p>
+
+    <p *ngIf="aiError" class="text-red-500 text-sm">
+      {{ aiError }}
+    </p>
+
+    <p *ngIf="draftApplied" class="text-green-600 text-sm">
+      Draft applied to the form. You can review or edit it before saving.
+    </p>
 
   </form>
 </div>

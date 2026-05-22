@@ -4,9 +4,12 @@
     Expense List
   </h2>
 
-  @for (expense of expenseService.expenses(); track expense.title) {
 
-    <div class="border-b py-3 flex justify-between">
+  <p *ngIf="expenseService.filteredExpenses().length === 0" class="text-gray-500">
+    No expenses added yet for this month. Use the month selector above to view other months.
+  </p>
+
+  <div *ngFor="let expense of expenseService.filteredExpenses()" class="border-b py-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
       <div>
         <p class="font-semibold">
@@ -14,16 +17,22 @@
         </p>
 
         <p class="text-sm text-gray-500">
-          {{ expense.category }}
+          {{ expense.category }} • {{ expense.date?.slice(0, 10) }}
         </p>
       </div>
 
-      <p class="font-bold">
-        ₹{{ expense.amount }}
-      </p>
+      <div class="flex items-center gap-3">
+        <p class="font-bold">
+          ₹{{ expense.amount }}
+        </p>
+        <button
+          (click)="expenseService.deleteExpense(expense.id)"
+          class="rounded-full border border-red-300 px-3 py-1 text-sm text-red-600 transition hover:bg-red-50"
+        >
+          Delete
+        </button>
+      </div>
 
     </div>
-
-  }
 
 </div>

@@ -1,38 +1,83 @@
 <div id="report-content">
 
-  <button
-    (click)="exportPDF()"
-    class="bg-green-600 text-white px-5 py-3 rounded-xl mb-6"
-  >
-    Export PDF Report
-  </button>
-
-  <button
-    (click)="toggleDarkMode()"
-    class="bg-black text-white px-5 py-3 rounded-xl mb-6 ml-3"
-  >
-    Toggle Dark Mode
-  </button>
-
   <div
     class="min-h-screen p-6 transition-all duration-300"
     [class.bg-gray-100]="!isDarkMode"
     [class.bg-gray-900]="isDarkMode"
   >
 
-    <h1
-      class="text-3xl font-bold mb-6"
-      [class.text-white]="isDarkMode"
-    >
-      AI Expense Tracker
-    </h1>
+    <div class="max-w-7xl mx-auto space-y-6">
+
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+
+        <div>
+          <h1
+            class="text-3xl font-bold"
+            [class.text-gray-900]="!isDarkMode"
+            [class.text-white]="isDarkMode"
+          >
+            AI Expense Tracker
+          </h1>
+
+          <div
+            class="mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium"
+            [class.border-gray-300]="!isDarkMode"
+            [class.border-gray-700]="isDarkMode"
+            [class.text-gray-700]="!isDarkMode"
+            [class.text-gray-200]="isDarkMode"
+          >
+            <button
+              (click)="expenseService.previousMonth()"
+              class="rounded-full border px-3 py-1 transition hover:bg-gray-100"
+              [class.border-gray-300]="!isDarkMode"
+              [class.border-gray-700]="isDarkMode"
+              [class.text-gray-700]="!isDarkMode"
+              [class.text-gray-200]="isDarkMode"
+            >
+              ‹
+            </button>
+
+            {{ expenseService.selectedMonthLabel() }}
+
+            <button
+              (click)="expenseService.nextMonth()"
+              class="rounded-full border px-3 py-1 transition hover:bg-gray-100"
+              [class.border-gray-300]="!isDarkMode"
+              [class.border-gray-700]="isDarkMode"
+              [class.text-gray-700]="!isDarkMode"
+              [class.text-gray-200]="isDarkMode"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+
+          <button
+            (click)="exportPDF()"
+            class="bg-green-600 text-white px-5 py-3 rounded-xl"
+          >
+            Export PDF Report
+          </button>
+
+          <button
+            (click)="toggleDarkMode()"
+            class="bg-black text-white px-5 py-3 rounded-xl"
+          >
+            Toggle Dark Mode
+          </button>
+
+        </div>
+
+      </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
       <!-- Total Expenses -->
 
       <div
-        class="p-5 rounded-2xl shadow"
+        class="p-5 rounded-2xl shadow border-l-4 border-red-500"
         [class.bg-white]="!isDarkMode"
         [class.bg-gray-800]="isDarkMode"
       >
@@ -46,9 +91,43 @@
 
         <p
           class="text-2xl font-bold mt-2"
-          [class.text-white]="isDarkMode"
+          [class.text-red-600]="!isDarkMode"
+          [class.text-red-300]="isDarkMode"
         >
           ₹{{ expenseService.totalExpenses() }}
+        </p>
+
+      </div>
+
+      <!-- Daily Spending -->
+
+      <div
+        class="p-5 rounded-2xl shadow border-l-4 border-yellow-500"
+        [class.bg-white]="!isDarkMode"
+        [class.bg-gray-800]="isDarkMode"
+      >
+
+        <h2
+          [class.text-gray-500]="!isDarkMode"
+          [class.text-gray-300]="isDarkMode"
+        >
+          Today’s Spend
+        </h2>
+
+        <p
+          class="text-2xl font-bold mt-2"
+          [class.text-yellow-600]="!isDarkMode"
+          [class.text-yellow-300]="isDarkMode"
+        >
+          ₹{{ expenseService.dailyExpenses() }}
+        </p>
+
+        <p
+          class="text-sm mt-2"
+          [class.text-gray-500]="!isDarkMode"
+          [class.text-gray-300]="isDarkMode"
+        >
+          Your daily expense summary for today.
         </p>
 
       </div>
@@ -56,7 +135,7 @@
       <!-- Monthly Budget -->
 
       <div
-        class="p-5 rounded-2xl shadow"
+        class="p-5 rounded-2xl shadow border-l-4 border-blue-500"
         [class.bg-white]="!isDarkMode"
         [class.bg-gray-800]="isDarkMode"
       >
@@ -68,19 +147,79 @@
           Monthly Budget
         </h2>
 
-        <p
-          class="text-2xl font-bold mt-2"
-          [class.text-white]="isDarkMode"
-        >
-          ₹{{ expenseService.monthlyBudget() }}
-        </p>
+        <ng-container *ngIf="isEditingBudget; else budgetDisplay">
+          <div class="mt-4 space-y-3">
+            <input
+              type="number"
+              min="0"
+              class="w-full rounded-xl border px-3 py-2"
+              [class.border-gray-300]="!isDarkMode"
+              [class.border-gray-700]="isDarkMode"
+              [class.bg-white]="!isDarkMode"
+              [class.bg-gray-800]="isDarkMode"
+              [class.text-gray-900]="!isDarkMode"
+              [class.text-white]="isDarkMode"
+              [value]="budgetInput"
+              (input)="budgetInput = $any($event.target).valueAsNumber || 0"
+            />
+
+            <div class="flex gap-2">
+              <button
+                (click)="saveBudget()"
+                class="rounded-xl bg-blue-600 px-4 py-2 text-white"
+              >
+                Save
+              </button>
+              <button
+                (click)="cancelBudgetEdit()"
+                class="rounded-xl border border-gray-300 px-4 py-2 text-gray-700"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #budgetDisplay>
+          <p
+            class="text-2xl font-bold mt-2 cursor-pointer"
+            [class.text-blue-600]="!isDarkMode"
+            [class.text-blue-300]="isDarkMode"
+            (click)="editBudget()"
+          >
+            ₹{{ expenseService.monthlyBudget() }}
+          </p>
+
+          <p
+            class="text-sm mt-4"
+            [class.text-gray-500]="!isDarkMode"
+            [class.text-gray-300]="isDarkMode"
+          >
+            {{ expenseService.budgetSuggestionText() }}
+          </p>
+        </ng-template>
+
+        <div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <span
+            class="text-sm text-gray-500"
+            [class.text-gray-400]="isDarkMode"
+          >
+            Suggested budget: ₹{{ expenseService.suggestedBudget() }}
+          </span>
+          <button
+            (click)="expenseService.monthlyBudget.set(expenseService.suggestedBudget())"
+            class="rounded-xl bg-blue-600 px-4 py-2 text-white"
+          >
+            Apply suggestion
+          </button>
+        </div>
 
       </div>
 
       <!-- Remaining Balance -->
 
       <div
-        class="p-5 rounded-2xl shadow"
+        class="p-5 rounded-2xl shadow border-l-4 border-green-500"
         [class.bg-white]="!isDarkMode"
         [class.bg-gray-800]="isDarkMode"
       >
@@ -94,7 +233,8 @@
 
         <p
           class="text-2xl font-bold mt-2"
-          [class.text-white]="isDarkMode"
+          [class.text-green-600]="!isDarkMode"
+          [class.text-green-300]="isDarkMode"
         >
           ₹{{ expenseService.remainingBalance() }}
         </p>
@@ -105,35 +245,47 @@
 
     <!-- Budget Warning -->
 
-    @if (expenseService.budgetUsedPercentage() >= 80) {
+    <div *ngIf="expenseService.budgetUsedPercentage() >= 80" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mt-6">
 
-      <div
-        class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl mt-6"
-      >
+      <p class="font-bold">
+        Budget Warning ⚠
+      </p>
 
-        <p class="font-bold">
-          Budget Warning ⚠
-        </p>
+      <p>
+        You have spent ₹{{ expenseService.totalExpenses() }} this month,
+        which is {{ expenseService.budgetUsedPercentage() }}% of your budget.
+      </p>
 
-        <p>
-          You have used
-          {{ expenseService.budgetUsedPercentage() }}%
-          of your monthly budget.
-        </p>
+    </div>
 
-      </div>
+    <div *ngIf="expenseService.dailyExpenses() >= 3000" class="bg-amber-100 border border-amber-400 text-amber-900 px-4 py-3 rounded-xl mt-4">
 
-    }
+      <p class="font-bold">
+        Daily Spend Alert ⚠
+      </p>
+
+      <p>
+        You have already spent ₹{{ expenseService.dailyExpenses() }} today.
+        Check your planned expenses before adding more.
+      </p>
+
+    </div>
 
     <!-- Components -->
 
-    <app-add-expense></app-add-expense>
+    <div class="grid grid-cols-1 xl:grid-cols-[2fr_1fr] gap-6">
 
-    <app-expense-list></app-expense-list>
+      <div class="space-y-6">
+        <app-add-expense></app-add-expense>
+        <app-expense-list></app-expense-list>
+      </div>
 
-    <app-analytics></app-analytics>
+      <div class="space-y-6">
+        <app-analytics></app-analytics>
+        <app-ocr-scanner></app-ocr-scanner>
+      </div>
 
-    <app-ocr-scanner></app-ocr-scanner>
+    </div>
 
   </div>
 

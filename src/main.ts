@@ -5,14 +5,22 @@ import { App } from './app/app';
 import {
   Chart,
   PieController,
+  BarController,
   ArcElement,
+  BarElement,
+  CategoryScale,
+  LinearScale,
   Tooltip,
   Legend,
 } from 'chart.js';
 
 Chart.register(
   PieController,
+  BarController,
   ArcElement,
+  BarElement,
+  CategoryScale,
+  LinearScale,
   Tooltip,
   Legend
 );

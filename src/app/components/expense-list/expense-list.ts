@@ -1,11 +1,13 @@
 import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ExpenseService } from '../../services/expense';
 
 @Component({
+  standalone: true,
   selector: 'app-expense-list',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './expense-list.html',
-  styleUrl: './expense-list.css',
+  styleUrls: ['./expense-list.css'],
 })
 export class ExpenseList {
 

@@ -4,12 +4,36 @@
     Expense Analytics
   </h2>
 
-  <div class="max-w-md mx-auto">
-    <canvas
-      baseChart
-      [data]="pieChartData"
-      [type]="pieChartType">
-    </canvas>
+  <div class="grid gap-6 lg:grid-cols-2">
+
+    <div>
+      <p class="text-sm font-medium mb-2 text-gray-600">
+        This month by category
+      </p>
+
+      <div class="max-w-md mx-auto">
+        <canvas
+          baseChart
+          [data]="pieChartData"
+          [type]="pieChartType">
+        </canvas>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-sm font-medium mb-2 text-gray-600">
+        Daily spend for selected month
+      </p>
+
+      <div class="max-w-full">
+        <canvas
+          baseChart
+          [data]="dailySpendChartData"
+          [type]="barChartType">
+        </canvas>
+      </div>
+    </div>
+
   </div>
 
 </div>

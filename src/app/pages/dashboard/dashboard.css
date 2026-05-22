@@ -1,0 +1,7 @@
+#report-content {
+  min-height: 100vh;
+}
+
+button:hover {
+  opacity: 0.92;
+}
